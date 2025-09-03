@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación Power Query - Módulo 2 Sesión 1</title>
+  <style>
+    /* Estilos heredados del cuestionario original para mantener la coherencia visual */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .header img {
+      height: 60px;
+      margin-right: 12px;
+    }
+    .header h1 {
+      font-size: 28px;
+      color: #333;
+      margin: 0;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #555;
+    }
+    label[for="student-name"] {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    #student-name {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    fieldset {
+      border: 1px solid #e0e0e0;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    fieldset legend {
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: #333;
+    }
+    .options label {
+      display: block;
+      margin-bottom: 6px;
+      cursor: pointer;
+      color: #444;
+    }
+    .options input[type="radio"] {
+      margin-right: 8px;
+    }
+    button[type="submit"] {
+      display: block;
+      background-color: #0078d4;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 20px auto 0;
+    }
+    button[type="submit"]:hover {
+      background-color: #005fa1;
+    }
+    #result {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      color: #006400;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <!-- Se reutiliza el logotipo codificado en base64 del cuestionario original -->
+      <img src="data:image/png;base64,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" alt="Logo Power BI">
+      <h1>Evaluación Power Query – Módulo 2 Sesión 1</h1>
+    </div>
+    <p class="intro">Por favor ingresa tu nombre y responde las preguntas. Al finalizar, se mostrará tu puntaje.</p>
+    <label for="student-name">Nombre del estudiante:</label>
+    <input type="text" id="student-name" placeholder="Tu nombre" required>
+    <form id="quiz-form">
+      <div id="questions-container"></div>
+      <button type="submit">Enviar respuestas</button>
+    </form>
+    <div id="result"></div>
+  </div>
+  <script>
+    // Banco de preguntas para la evaluación de la sesión 1 del módulo 2.
+    // Cada objeto contiene el texto de la pregunta, las opciones de respuesta y el índice de la opción correcta.
+    const preguntas = [
+      {
+        texto: "¿Qué es Power Query?",
+        opciones: [
+          "Herramienta de Microsoft para importar, transformar y combinar datos en Excel y Power BI.",
+          "Software de edición de imágenes.",
+          "Lenguaje de programación orientado a objetos.",
+          "Sistema operativo para bases de datos."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "¿En qué productos de Microsoft está integrado Power Query?",
+        opciones: [
+          "Power BI y Excel.",
+          "Word y Outlook.",
+          "Windows Server y Visual Studio.",
+          "PowerPoint y Access."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "¿Cuál es la función principal de Power Query en el proceso ETL?",
+        opciones: [
+          "Facilitar la Extracción, Transformación y Carga de datos de diversas fuentes.",
+          "Ejecutar macros en Excel.",
+          "Diseñar paneles de visualización interactivos.",
+          "Gestionar la seguridad de los archivos."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "¿Qué ventaja ofrece la interfaz gráfica de Power Query?",
+        opciones: [
+          "Permite realizar transformaciones arrastrando y soltando sin necesidad de código.",
+          "Solo se puede usar a través del lenguaje M.",
+          "Requiere programación avanzada en Python.",
+          "Es exclusiva de administradores de bases de datos."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "¿Qué es el lenguaje M en Power Query?",
+        opciones: [
+          "Un tipo de base de datos relacional.",
+          "Un lenguaje de programación funcional utilizado para personalizar transformaciones avanzadas.",
+          "Una versión de SQL de Microsoft.",
+          "Una macro de Excel."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Cuál es una característica del panel 'Pasos aplicados' (Applied Steps) en Power Query?",
+        opciones: [
+          "Elimina automáticamente los pasos anteriores.",
+          "Registra cada transformación realizada para que el proceso sea reproducible.",
+          "Muestra los registros de conexión de red.",
+          "Permite enviar correos electrónicos masivos."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Qué tipos de fuentes de datos pueden conectarse a Power Query?",
+        opciones: [
+          "Archivos locales, bases de datos, servicios web y servicios en la nube.",
+          "Únicamente archivos de texto planos.",
+          "Solo bases de datos relacionales.",
+          "Ninguno de los anteriores."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "¿Qué transformación permite combinar datos de múltiples tablas en una sola?",
+        opciones: [
+          "Cambiar el tipo de datos.",
+          "Eliminar duplicados.",
+          "Pivotar columnas.",
+          "Combinar consultas o unificar tablas."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "¿Qué ocurre cuando eliminas duplicados en Power Query?",
+        opciones: [
+          "Se borran todas las columnas.",
+          "Se convierten fechas en números.",
+          "Se eliminan filas con valores repetidos en columnas clave seleccionadas.",
+          "Se aplican filtros de color."
+        ],
+        correcta: 2
+      },
+      {
+        texto: "¿Cuál es un beneficio de automatizar consultas en Power Query?",
+        opciones: [
+          "Hace que los datos sean inaccesibles para otros usuarios.",
+          "Reduce el tiempo de preparación de datos y permite actualizar los resultados con un solo clic.",
+          "Impide la integración con otras herramientas.",
+          "Requiere ejecutar macros manualmente cada vez."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Dónde puedes acceder a Power Query en Excel?",
+        opciones: [
+          "En la barra de herramientas de acceso rápido.",
+          "En la pestaña Revisar.",
+          "En la pestaña Datos > Obtener y transformar datos.",
+          "No está disponible en Excel."
+        ],
+        correcta: 2
+      },
+      {
+        texto: "¿Cuál es el primer paso para usar Power Query con un archivo de Excel?",
+        opciones: [
+          "Crear un gráfico de barras.",
+          "Conectar los datos mediante la opción Obtener datos.",
+          "Escribir código M en un editor externo.",
+          "Ejecutar un script en Python."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Qué transformación avanzada permite convertir columnas en filas y viceversa?",
+        opciones: [
+          "Eliminar errores y valores vacíos.",
+          "Crear columnas personalizadas.",
+          "Filtrar registros.",
+          "Pivotar y despivotar columnas."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "¿Qué ventaja tiene Power Query para usuarios principiantes?",
+        opciones: [
+          "Deben dominar el lenguaje M antes de usarla.",
+          "Pueden realizar transformaciones básicas mediante la interfaz gráfica sin aprender a programar.",
+          "Solo está disponible para programadores.",
+          "Requiere conocimientos de SQL."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Qué factor contribuye a la flexibilidad y escalabilidad de Power Query?",
+        opciones: [
+          "Solo trabaja con pequeños archivos de texto plano.",
+          "Puede manejar conjuntos de datos de distintos tamaños y conectarse a múltiples fuentes.",
+          "No puede combinar datos de fuentes diferentes.",
+          "Su interfaz está limitada a un solo idioma."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Qué opción en Power Query permite crear cálculos o operaciones derivadas de columnas existentes?",
+        opciones: [
+          "Conectar a una nueva fuente de datos.",
+          "Cargar datos a Excel.",
+          "Agregar columna personalizada.",
+          "Exportar datos a PDF."
+        ],
+        correcta: 2
+      },
+      {
+        texto: "¿Qué sucede después de aplicar transformaciones en Power Query y cargar los datos?",
+        opciones: [
+          "Los datos transformados se utilizan en informes y visualizaciones en Excel o Power BI.",
+          "Se borran los datos originales.",
+          "Se guardan en un archivo de Word.",
+          "Se ejecutan scripts de Python automáticamente."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "¿Para qué sirve la actualización de consultas en Power Query?",
+        opciones: [
+          "Para modificar el diseño del menú de Power Query.",
+          "Para traducir los datos a otro idioma.",
+          "Para eliminar los pasos aplicados.",
+          "Para aplicar automáticamente los pasos registrados a nuevos datos y mantener actualizados los resultados."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "¿Cuál es uno de los casos de uso comunes de Power Query?",
+        opciones: [
+          "Programar macros en Word.",
+          "Diseñar sitios web interactivos.",
+          "Consolidar datos desde múltiples archivos, como combinar archivos CSV de varios meses.",
+          "Crear animaciones en presentaciones de PowerPoint."
+        ],
+        correcta: 2
+      },
+      {
+        texto: "¿Qué beneficio ofrece la integración de Power Query con el ecosistema de Microsoft?",
+        opciones: [
+          "Impide el acceso a datos externos.",
+          "Permite trabajar con Azure, SQL Server y otras herramientas, facilitando proyectos de análisis de datos.",
+          "Solo se puede usar en sistemas operativos Linux.",
+          "Requiere licencias adicionales de terceros."
+        ],
+        correcta: 1
+      }
+    ];
+
+    // Generación dinámica de las preguntas en el contenedor
+    const containerElem = document.getElementById('questions-container');
+    preguntas.forEach((pregunta, index) => {
+      const fieldset = document.createElement('fieldset');
+      fieldset.className = 'question';
+      const legend = document.createElement('legend');
+      legend.textContent = `${index + 1}. ${pregunta.texto}`;
+      fieldset.appendChild(legend);
+      const optionsDiv = document.createElement('div');
+      optionsDiv.className = 'options';
+      pregunta.opciones.forEach((opcion, idx) => {
+        const id = `q${index}_o${idx}`;
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `pregunta${index}`;
+        input.value = idx;
+        input.id = id;
+        label.setAttribute('for', id);
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(' ' + opcion));
+        optionsDiv.appendChild(label);
+      });
+      fieldset.appendChild(optionsDiv);
+      containerElem.appendChild(fieldset);
+    });
+
+    // Manejo del envío del formulario y cálculo del puntaje
+    document.getElementById('quiz-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const nombre = document.getElementById('student-name').value.trim();
+      if (!nombre) {
+        alert('Por favor, ingresa tu nombre.');
+        return;
+      }
+      let correctas = 0;
+      preguntas.forEach((pregunta, index) => {
+        const seleccionada = document.querySelector(`input[name=pregunta${index}]:checked`);
+        if (seleccionada && parseInt(seleccionada.value) === pregunta.correcta) {
+          correctas++;
+        }
+      });
+      const total = preguntas.length;
+      const porcentaje = ((correctas / total) * 100).toFixed(1);
+      const resultDiv = document.getElementById('result');
+      resultDiv.textContent = `${nombre}, obtuviste ${correctas} de ${total} preguntas correctas (${porcentaje}%).`;
+    });
+  </script>
+</body>
+</html>
